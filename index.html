@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FINMATE — Solusi Pembiayaan & Konsultasi Terarah</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#FAF8F5',
+            surface: '#FFFFFF',
+            surfaceSoft: '#F3EFEA',
+            ink: '#1C242B',
+            inkMuted: '#5C6770',
+            pine: {
+              900: '#0F2A2E',
+              800: '#163A40',
+              700: '#1F4E56',
+            },
+            amberWarm: {
+              500: '#D99B26',
+              600: '#BA8016',
+              100: '#FDF6E7',
+            },
+            sage: {
+              600: '#2E6F5E',
+              100: '#EBF5F1',
+            }
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(15, 42, 46, 0.08)',
+            card: '0 4px 20px -4px rgba(28, 36, 43, 0.05)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] summary .chev { transform: rotate(90deg); }
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-pop { animation: modalPop 0.18s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-canvas text-ink font-sans antialiased selection:bg-amberWarm-100 selection:text-pine-900">
+
+  <!-- TOP DISCLAIMER BAR -->
+  <div class="bg-pine-900 text-stone-300 text-[11px] sm:text-xs py-2 px-4 text-center border-b border-white/10">
+    Layanan informasi & konsultasi awal pembiayaan • Ketentuan akhir mengikuti mitra pembiayaan resmi
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-18 sm:h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-pine-900 flex items-center justify-center relative shadow-sm">
+          <span class="font-display font-extrabold text-lg text-white">F</span>
+          <span class="w-2 h-2 rounded-full bg-amberWarm-500 absolute top-2 right-2"></span>
+        </div>
+        <div>
+          <span class="font-display font-extrabold text-base sm:text-lg tracking-tight text-pine-900 block leading-none">
+            FINMATE
+          </span>
+          <span class="text-[11px] font-medium text-inkMuted tracking-wider uppercase">Pembiayaan</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-inkMuted">
+        <a href="#produk" class="hover:text-pine-900 transition">Produk</a>
+        <a href="#cara-kerja" class="hover:text-pine-900 transition">Cara Kerja</a>
+        <a href="#simulasi" class="hover:text-pine-900 transition">Simulasi</a>
+        <a href="#tentang" class="hover:text-pine-900 transition">Tentang</a>
+        <a href="#faq" class="hover:text-pine-900 transition">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="bukaModalPin()" class="text-xs font-semibold text-inkMuted hover:text-pine-900 px-3 py-2 rounded-xl border border-stone-200 bg-white transition inline-flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-pine-900" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          <span>Pengelola</span>
+        </button>
+        <a href="#simulasi" class="bg-amberWarm-500 hover:bg-amberWarm-600 text-pine-900 font-semibold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-sm transition">
+          Mulai Simulasi
+        </a>
+        <button id="menuBtn" class="md:hidden p-2 rounded-xl border border-stone-200 bg-white text-ink" aria-label="Buka menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNav" class="hidden md:hidden bg-white border-b border-stone-200 px-4 py-3 space-y-2 text-sm font-medium text-inkMuted">
+      <a href="#produk" class="block py-1.5 hover:text-pine-900">Produk</a>
+      <a href="#cara-kerja" class="block py-1.5 hover:text-pine-900">Cara Kerja</a>
+      <a href="#simulasi" class="block py-1.5 hover:text-pine-900">Simulasi</a>
+      <a href="#tentang" class="block py-1.5 hover:text-pine-900">Tentang</a>
+      <a href="#faq" class="block py-1.5 hover:text-pine-900">FAQ</a>
+      <button onclick="bukaModalPin()" class="block w-full text-left py-1.5 text-pine-900 font-semibold">Akses Pengelola</button>
+    </div>
+  </header>
+
+  <!-- MODAL POPUP PIN PENGELOLA -->
+  <div id="modalPin" class="fixed inset-0 z-50 hidden items-center justify-center bg-pine-900/60 backdrop-blur-xs p-4">
+    <div class="modal-pop w-full max-w-sm rounded-3xl bg-surface border border-stone-200 shadow-2xl overflow-hidden">
+      <div class="bg-gradient-to-r from-pine-900 to-pine-800 px-6 py-5 text-white flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-amberWarm-500">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-widest text-amberWarm-500">FINMATE Portal</p>
+            <h3 class="font-display font-bold text-base leading-tight">Akses Pengelola</h3>
+          </div>
+        </div>
+        <button type="button" onclick="tutupModalPin()" class="text-stone-300 hover:text-white p-1 rounded-lg transition" aria-label="Tutup modal">
+          ✕
+        </button>
+      </div>
+
+      <form id="formPin" class="p-6 space-y-4">
+        <p class="text-xs text-inkMuted leading-relaxed">
+          Masukkan kode akses pengelola untuk membuka rekap data dan mengunduh laporan Excel multi-sheet.
+        </p>
+
+        <div>
+          <label for="inputPinPengelola" class="block text-xs font-semibold text-pine-900 mb-1.5">PIN Pengelola</label>
+          <div class="relative flex items-center">
+            <input type="password" id="inputPinPengelola" required autocomplete="off" placeholder="Masukkan PIN..."
+              class="w-full pr-11 pl-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm text-ink focus:bg-white focus:outline-none focus:border-pine-700 transition" />
+            <button type="button" onclick="toggleLihatPin()" class="absolute right-3 text-xs font-semibold text-inkMuted hover:text-pine-900 px-1.5 py-1">
+              <span id="labelLihatPin">Lihat</span>
+            </button>
+          </div>
+          <p id="pesanErrorPin" class="hidden text-xs font-medium text-rose-600 mt-1.5">
+            PIN tidak sesuai. Silakan coba kembali.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2.5 pt-1">
+          <button type="button" onclick="tutupModalPin()"
+            class="w-1/3 py-3 rounded-xl border border-stone-200 text-xs font-semibold text-inkMuted hover:bg-stone-50 transition">
+            Batal
+          </button>
+          <button type="submit"
+            class="w-2/3 py-3 rounded-xl bg-amberWarm-500 hover:bg-amberWarm-600 text-pine-900 text-xs sm:text-sm font-bold shadow-sm transition">
+            Buka Rekap →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="pt-12 pb-16 sm:pt-16 sm:pb-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="rounded-3xl bg-gradient-to-br from-pine-900 via-pine-800 to-pine-700 text-white p-7 sm:p-12 lg:p-14 shadow-soft grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-amberWarm-100 text-xs font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-amberWarm-500"></span>
+            Konsultasi Jaminan BPKB & Sertifikat
+          </span>
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold leading-[1.15] tracking-tight">
+            Solusi pembiayaan yang tenang, jelas, dan terarah.
+          </h1>
+          <p class="text-stone-300 text-sm sm:text-base leading-relaxed max-w-xl">
+            FINMATE membantu merapikan kebutuhan dana awal Anda dan menghubungkannya dengan opsi pembiayaan mitra secara transparan—tanpa tekanan dan tanpa biaya konsultasi awal.
+          </p>
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#simulasi" class="bg-amberWarm-500 hover:bg-amberWarm-600 text-pine-900 font-bold text-sm px-6 py-3.5 rounded-xl transition inline-flex items-center gap-2">
+              Hitung Kebutuhan Awal <span>→</span>
+            </a>
+            <a href="#produk" class="bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm px-6 py-3.5 rounded-xl transition">
+              Lihat Pilihan Produk
+            </a>
+          </div>
+          <p class="text-xs text-stone-400 pt-1">
+            Penyaringan awal & konsultasi saja; bukan penawaran kredit mengikat.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl bg-white/[0.08] border border-white/15 p-6 sm:p-7 backdrop-blur-sm space-y-5">
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-amberWarm-500">Ringkasan Layanan</p>
+              <h2 class="font-display text-xl font-bold text-white mt-1">
+                Cek kelayakan jaminan sebelum diskusi lanjut
+              </h2>
+            </div>
+
+            <div class="space-y-3 text-sm">
+              <div class="flex items-center justify-between py-2.5 px-3.5 rounded-xl bg-black/15">
+                <span class="text-stone-300">BPKB Motor</span>
+                <span class="font-semibold text-amberWarm-100">Jaminan Kendaraan</span>
+              </div>
+              <div class="flex items-center justify-between py-2.5 px-3.5 rounded-xl bg-black/15">
+                <span class="text-stone-300">BPKB Mobil</span>
+                <span class="font-semibold text-amberWarm-100">Jaminan Kendaraan</span>
+              </div>
+              <div class="flex items-center justify-between py-2.5 px-3.5 rounded-xl bg-black/15">
+                <span class="text-stone-300">Multiguna Properti</span>
+                <span class="font-semibold text-amberWarm-100">Sertifikat Rumah</span>
+              </div>
+            </div>
+
+            <div class="pt-1 flex items-center justify-between text-xs text-stone-300 border-t border-white/10">
+              <span>Layanan WhatsApp Aktif</span>
+              <span class="font-semibold text-white">+62 895-6227-04115</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUK -->
+  <section id="produk" class="py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-sage-600">Pilihan Produk</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-pine-900 mt-2">
+          Sesuaikan jaminan dengan rencana Anda
+        </h2>
+        <p class="text-inkMuted text-sm sm:text-base mt-2.5 leading-relaxed">
+          Pilih kategori di bawah untuk langsung mengisi data awal pada formulir simulasi & konsultasi.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-surface rounded-2xl p-6 border border-stone-200/80 shadow-card flex flex-col justify-between hover:border-pine-700/40 transition">
+          <div>
+            <span class="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-sage-100 text-sage-600 mb-4">
+              Jaminan Kendaraan
+            </span>
+            <h3 class="font-display font-bold text-lg text-pine-900">Dana Tunai BPKB Motor</h3>
+            <p class="text-inkMuted text-sm mt-2 leading-relaxed">
+              Opsi pembiayaan dengan agunan BPKB sepeda motor untuk kebutuhan dana cepat dan terencana.
+            </p>
+          </div>
+          <a href="#simulasi" onclick="setSimulasiJaminan('BPKB Motor')" class="mt-6 text-sm font-semibold text-pine-900 hover:text-amberWarm-600 inline-flex items-center gap-1.5">
+            Simulasikan BPKB Motor <span>→</span>
+          </a>
+        </div>
+
+        <div class="bg-surface rounded-2xl p-6 border border-stone-200/80 shadow-card flex flex-col justify-between hover:border-pine-700/40 transition">
+          <div>
+            <span class="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-sage-100 text-sage-600 mb-4">
+              Jaminan Kendaraan
+            </span>
+            <h3 class="font-display font-bold text-lg text-pine-900">Dana Tunai BPKB Mobil</h3>
+            <p class="text-inkMuted text-sm mt-2 leading-relaxed">
+              Konsultasi pembiayaan berbasis BPKB mobil dengan plafon dan tenor yang dapat disesuaikan.
+            </p>
+          </div>
+          <a href="#simulasi" onclick="setSimulasiJaminan('BPKB Mobil')" class="mt-6 text-sm font-semibold text-pine-900 hover:text-amberWarm-600 inline-flex items-center gap-1.5">
+            Simulasikan BPKB Mobil <span>→</span>
+          </a>
+        </div>
+
+        <div class="bg-surface rounded-2xl p-6 border border-stone-200/80 shadow-card flex flex-col justify-between hover:border-pine-700/40 transition">
+          <div>
+            <span class="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-amberWarm-100 text-amberWarm-600 mb-4">
+              Agunan Properti
+            </span>
+            <h3 class="font-display font-bold text-lg text-pine-900">Multiguna Sertifikat Rumah</h3>
+            <p class="text-inkMuted text-sm mt-2 leading-relaxed">
+              Informasi awal pembiayaan multiguna dengan agunan sertifikat rumah untuk kebutuhan lebih besar.
+            </p>
+          </div>
+          <a href="#simulasi" onclick="setSimulasiJaminan('Sertifikat Rumah')" class="mt-6 text-sm font-semibold text-pine-900 hover:text-amberWarm-600 inline-flex items-center gap-1.5">
+            Simulasikan Sertifikat <span>→</span>
+          </a>
+        </div>
+
+        <div class="bg-surface rounded-2xl p-6 border border-stone-200/80 shadow-card flex flex-col justify-between hover:border-pine-700/40 transition">
+          <div>
+            <span class="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-stone-100 text-inkMuted mb-4">
+              Informasi Awal
+            </span>
+            <h3 class="font-display font-bold text-lg text-pine-900">Pembiayaan Kendaraan</h3>
+            <p class="text-inkMuted text-sm mt-2 leading-relaxed">
+              Bantu petakan pilihan produk pembiayaan kendaraan yang paling sesuai dengan profil kebutuhan Anda.
+            </p>
+          </div>
+          <a href="#simulasi" onclick="setSimulasiJaminan('BPKB Mobil')" class="mt-6 text-sm font-semibold text-pine-900 hover:text-amberWarm-600 inline-flex items-center gap-1.5">
+            Tanya Detailnya <span>→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARA KERJA -->
+  <section id="cara-kerja" class="py-16 sm:py-20 bg-surfaceSoft/70 border-y border-stone-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-sage-600">Alur Sederhana</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-pine-900 leading-tight">
+          Empat langkah ringan dari simulasi hingga diskusi
+        </h2>
+        <p class="text-inkMuted text-sm sm:text-base leading-relaxed">
+          Data awal dicatat dengan rapi agar tim kami memahami kebutuhan Anda sebelum diteruskan atas persetujuan Anda.
+        </p>
+        <div class="pt-2">
+          <a href="#simulasi" class="inline-flex items-center gap-2 bg-pine-900 hover:bg-pine-800 text-white text-sm font-semibold px-5 py-3 rounded-xl transition">
+            Mulai Isi Data Awal <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-surface rounded-2xl p-5 border border-stone-200/80">
+          <span class="text-xs font-extrabold text-amberWarm-600">LANGKAH 01</span>
+          <h3 class="font-display font-bold text-pine-900 mt-1">Pilih jenis jaminan</h3>
+          <p class="text-inkMuted text-xs sm:text-sm mt-1.5 leading-relaxed">
+            Tentukan BPKB Motor, BPKB Mobil, atau Sertifikat Rumah yang akan dikonsultasikan.
+          </p>
+        </div>
+        <div class="bg-surface rounded-2xl p-5 border border-stone-200/80">
+          <span class="text-xs font-extrabold text-amberWarm-600">LANGKAH 02</span>
+          <h3 class="font-display font-bold text-pine-900 mt-1">Pilih merk, type & jam</h3>
+          <p class="text-inkMuted text-xs sm:text-sm mt-1.5 leading-relaxed">
+            Pilih merk & type kendaraan, estimasi dana, tenor, serta waktu terbaik dihubungi.
+          </p>
+        </div>
+        <div class="bg-surface rounded-2xl p-5 border border-stone-200/80">
+          <span class="text-xs font-extrabold text-amberWarm-600">LANGKAH 03</span>
+          <h3 class="font-display font-bold text-pine-900 mt-1">Kirim & lampirkan dokumen</h3>
+          <p class="text-inkMuted text-xs sm:text-sm mt-1.5 leading-relaxed">
+            Lanjutkan ke WhatsApp lalu kirim foto STNK (untuk kendaraan) bila diperlukan.
+          </p>
+        </div>
+        <div class="bg-surface rounded-2xl p-5 border border-stone-200/80">
+          <span class="text-xs font-extrabold text-amberWarm-600">LANGKAH 04</span>
+          <h3 class="font-display font-bold text-pine-900 mt-1">Rujukan sesuai izin</h3>
+          <p class="text-inkMuted text-xs sm:text-sm mt-1.5 leading-relaxed">
+            Informasi hanya diteruskan ke mitra pembiayaan setelah ada persetujuan Anda.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM SIMULASI & KONSULTASI AWAL (TERGABUNG) -->
+  <section id="simulasi" class="py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5 space-y-4 lg:sticky lg:top-24">
+        <span class="text-xs font-bold uppercase tracking-widest text-sage-600">Simulasi & Konsultasi</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-pine-900 leading-tight">
+          Rencanakan kebutuhan dana Anda
+        </h2>
+        <p class="text-inkMuted text-sm sm:text-base leading-relaxed">
+          Lengkapi formulir ini untuk mencatat jenis jaminan, merk & type kendaraan, estimasi dana, tenor, serta waktu terbaik dihubungi sebelum terhubung ke WhatsApp.
+        </p>
+
+        <div class="rounded-2xl bg-surfaceSoft border border-stone-200/80 p-5 space-y-2">
+          <p class="text-xs font-bold text-pine-900">Catatan Penting</p>
+          <p class="text-xs text-inkMuted leading-relaxed">
+            • Pilih <strong>BPKB Motor</strong> atau <strong>BPKB Mobil</strong> untuk memunculkan pilihan <strong>Merk Kendaraan</strong> dan <strong>Type Kendaraan</strong>.<br>
+            • Untuk jaminan <strong>Sertifikat Rumah</strong>, pilihan merk & type kendaraan tidak diperlukan.<br>
+            • Hindari mengisi NIK, no. rekening, foto KTP, atau data sensitif di form awal.<br>
+            • Setelah klik tombol WhatsApp, estimasi dana dan formulir akan kembali kosong.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="bg-surface rounded-3xl p-6 sm:p-8 border border-stone-200/90 shadow-soft">
+          <h3 class="font-display text-xl font-extrabold text-pine-900">Form Simulasi & Konsultasi Awal</h3>
+          <p class="text-inkMuted text-xs sm:text-sm mt-1">Lengkapi kolom bertanda (*) untuk menyiapkan ringkasan konsultasi.</p>
+
+          <form id="simForm" class="mt-6 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sNama" class="block text-xs font-semibold text-pine-900 mb-1.5">Nama lengkap *</label>
+                <input type="text" id="sNama" required placeholder="Nama lengkap"
+                  class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition" />
+              </div>
+              <div>
+                <label for="sWa" class="block text-xs font-semibold text-pine-900 mb-1.5">Nomor WhatsApp *</label>
+                <input type="tel" id="sWa" required placeholder="08xxxxxxxxxx"
+                  class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sJenis" class="block text-xs font-semibold text-pine-900 mb-1.5">Jenis jaminan *</label>
+                <select id="sJenis" required
+                  class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition">
+                  <option value="">Pilih jenis jaminan</option>
+                  <option value="BPKB Motor">BPKB Motor</option>
+                  <option value="BPKB Mobil">BPKB Mobil</option>
+                  <option value="Sertifikat Rumah">Sertifikat Rumah</option>
+                </select>
+              </div>
+              <div>
+                <label for="sKota" class="block text-xs font-semibold text-pine-900 mb-1.5">Kota / Kabupaten *</label>
+                <input type="text" id="sKota" required placeholder="Contoh: Bogor"
+                  class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition" />
+              </div>
+            </div>
+
+            <!-- DROPDOWN MERK & TYPE KENDARAAN -->
+            <div id="blokKendaraan" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="sMerk" class="block text-xs font-semibold text-pine-900 mb-1.5">Merk Kendaraan <span id="wajibMerk">*</span></label>
+                <select id="sMerk"
+                  class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition">
+                  <option value="">Pilih jenis jaminan dulu</option>
+                </select>
+              </div>
+              <div>
+                <label for="sType" class="block text-xs font-semibold text-pine-900 mb-1.5">Type Kendaraan <span id="wajibType">*</span></label>
+                <select id="sType"
+                  class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition">
+                  <option value="">Pilih merk kendaraan dulu</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="sDana" class="block text-xs font-semibold text-pine-900 mb-1.5">Estimasi dana (Rp)</label>
+                <input type="number" id="sDana" value="25000000" min="1000000" step="500000"
+                  class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition" />
+              </div>
+              <div>
+                <label for="sTenor" class="block text-xs font-semibold text-pine-900 mb-1.5">Rencana tenor</label>
+                <select id="sTenor"
+                  class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition">
+                  <option value="12 bulan">12 bulan</option>
+                  <option value="18 bulan">18 bulan</option>
+                  <option value="24 bulan" selected>24 bulan</option>
+                  <option value="36 bulan">36 bulan</option>
+                  <option value="48 bulan">48 bulan</option>
+                </select>
+              </div>
+              <div>
+                <label for="sWaktu" class="block text-xs font-semibold text-pine-900 mb-1.5">Waktu dihubungi (opsional)</label>
+                <select id="sWaktu"
+                  class="w-full px-4 py-3 rounded-xl bg-canvas border border-stone-200 text-sm focus:bg-white focus:outline-none focus:border-pine-700 transition">
+                  <option value="">Pilih waktu</option>
+                  <option value="Pagi">Pagi</option>
+                  <option value="Siang">Siang</option>
+                  <option value="Sore">Sore</option>
+                  <option value="Flexible">Flexible</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-surfaceSoft border border-stone-200/80 p-5 space-y-1">
+              <div class="flex items-center justify-between text-xs text-inkMuted">
+                <span>Kebutuhan yang akan dikonsultasikan</span>
+                <span id="sTenorBadge" class="font-medium text-pine-900">Tenor: 24 bulan</span>
+              </div>
+              <p id="sDanaDisplay" class="font-display text-2xl sm:text-3xl font-extrabold text-pine-900 pt-1">
+                Rp 25.000.000
+              </p>
+              <p id="sCekUnit" class="text-xs text-inkMuted pt-1">
+                Pilih jenis jaminan, merk, dan type unit untuk ringkasan awal.
+              </p>
+            </div>
+
+            <label class="flex items-start gap-3 text-xs text-inkMuted leading-relaxed cursor-pointer pt-1">
+              <input type="checkbox" id="sSetuju" required class="mt-0.5 rounded border-stone-300 text-pine-900 focus:ring-pine-700" />
+              <span>
+                Saya menyetujui untuk dihubungi oleh FINMATE terkait konsultasi ini dan memahami bahwa informasi saya hanya diteruskan kepada mitra pembiayaan setelah ada persetujuan.
+              </span>
+            </label>
+
+            <p class="text-xs text-inkMuted leading-relaxed">
+              Setelah WhatsApp terbuka, kirim pesan otomatis lalu lampirkan <strong>foto STNK kendaraan</strong> (untuk jaminan BPKB) agar tim FINMATE dapat melakukan pengecekan awal.
+            </p>
+
+            <button type="submit"
+              class="w-full sm:w-auto bg-amberWarm-500 hover:bg-amberWarm-600 text-pine-900 font-bold text-sm px-6 py-3.5 rounded-xl shadow-sm transition inline-flex items-center justify-center gap-2">
+              Lanjutkan ke WhatsApp <span>→</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TENTANG -->
+  <section id="tentang" class="py-16 sm:py-20 bg-surfaceSoft/70 border-y border-stone-200/70">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-4">
+      <span class="text-xs font-bold uppercase tracking-widest text-sage-600">Tentang FINMATE</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-pine-900">
+        Penghubung informasi pembiayaan yang jujur & jelas
+      </h2>
+      <p class="text-inkMuted text-sm sm:text-base leading-relaxed">
+        FINMATE berperan sebagai layanan informasi dan penghubung awal calon nasabah dengan perusahaan pembiayaan mitra. Kami tidak memberikan janji persetujuan instan dan selalu mengedepankan kejelasan informasi serta persetujuan calon nasabah sebelum data diteruskan.
+      </p>
+    </div>
+  </section>
+
+  <!-- PANEL KHUSUS PENGELOLA (TERSEMBUNYI DARI NASABAH) -->
+  <section id="panel-pengelola" class="hidden py-14 bg-amberWarm-100/60 border-y border-amberWarm-500/30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amberWarm-600">Khusus Pengelola (Tersembunyi dari Publik)</span>
+          <h2 class="font-display text-2xl font-extrabold text-pine-900 mt-1">
+            Rekap Data & Export Excel (2 Sheet + Rumus)
+          </h2>
+          <p class="text-inkMuted text-xs sm:text-sm mt-1">
+            File Excel (.xls) otomatis berisi sheet <strong>Rekap Data</strong> (dengan Merk & Type Kendaraan, Waktu Dihubungi, serta rumus SUM) dan <strong>Ringkasan Statistik</strong>.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="exportKeExcelCanggih()"
+            class="bg-sage-600 hover:bg-emerald-800 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition">
+            ⬇ Download Excel Pro (.xls)
+          </button>
+          <button onclick="tambahBarisManual()"
+            class="bg-white hover:bg-stone-50 text-pine-900 border border-stone-200 font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition">
+            + Input Manual
+          </button>
+          <button onclick="resetDatabase()"
+            class="bg-white hover:bg-rose-50 text-rose-700 border border-stone-200 font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition">
+            Reset
+          </button>
+          <button onclick="kunciPanelPengelola()"
+            class="bg-pine-900 hover:bg-pine-800 text-white font-semibold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition">
+            Kunci Panel
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter & Statistik -->
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-5">
+        <div class="bg-surface rounded-2xl p-4 border border-stone-200/80">
+          <p class="text-xs text-inkMuted">Total Data Tercatat</p>
+          <p id="statTotal" class="font-display text-2xl font-extrabold text-pine-900 mt-0.5">0</p>
+        </div>
+        <div class="bg-surface rounded-2xl p-4 border border-stone-200/80">
+          <p class="text-xs text-inkMuted">Total Estimasi Dana</p>
+          <p id="statDana" class="font-display text-2xl font-extrabold text-pine-900 mt-0.5">Rp 0</p>
+        </div>
+        <div class="bg-surface rounded-2xl p-4 border border-stone-200/80 sm:col-span-2 flex flex-col justify-center">
+          <label for="filterTabel" class="text-xs text-inkMuted mb-1">Cari cepat (nama, kota, merk, type, jam)</label>
+          <input type="text" id="filterTabel" oninput="renderTabel()" placeholder="Ketik kata kunci..."
+            class="w-full px-3.5 py-2 rounded-xl bg-canvas border border-stone-200 text-xs sm:text-sm focus:bg-white focus:outline-none focus:border-pine-700" />
+        </div>
+      </div>
+
+      <div class="bg-surface rounded-2xl border border-stone-200/90 shadow-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-pine-900 text-white">
+                <th class="py-3 px-4 font-semibold">No</th>
+                <th class="py-3 px-4 font-semibold">Tanggal</th>
+                <th class="py-3 px-4 font-semibold">Nama</th>
+                <th class="py-3 px-4 font-semibold">WhatsApp</th>
+                <th class="py-3 px-4 font-semibold">Kota / Kabupaten</th>
+                <th class="py-3 px-4 font-semibold">Jenis Jaminan</th>
+                <th class="py-3 px-4 font-semibold">Merk Kendaraan</th>
+                <th class="py-3 px-4 font-semibold">Type Kendaraan</th>
+                <th class="py-3 px-4 font-semibold">Estimasi Dana</th>
+                <th class="py-3 px-4 font-semibold">Tenor</th>
+                <th class="py-3 px-4 font-semibold">Waktu Dihubungi</th>
+                <th class="py-3 px-4 font-semibold text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="bodyDatabase" class="divide-y divide-stone-100 text-ink"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-16 sm:py-20">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <span class="text-xs font-bold uppercase tracking-widest text-sage-600">FAQ</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-extrabold text-pine-900 mt-2">
+          Pertanyaan yang sering diajukan
+        </h2>
+      </div>
+
+      <div class="space-y-3">
+        <details class="bg-surface rounded-2xl border border-stone-200/80 px-5 py-4" open>
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-semibold text-sm sm:text-base text-pine-900">
+            <span>Apakah Finmate merupakan perusahaan pemberi pinjaman?</span>
+            <span class="chev text-xs text-inkMuted transition-transform">▸</span>
+          </summary>
+          <p class="text-inkMuted text-sm mt-3 leading-relaxed">
+            Bukan. Finmate berperan sebagai brand pemasaran dan penghubung calon nasabah dengan perusahaan pembiayaan mitra. Pembiayaan diproses oleh mitra yang relevan.
+          </p>
+        </details>
+
+        <details class="bg-surface rounded-2xl border border-stone-200/80 px-5 py-4" open>
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-semibold text-sm sm:text-base text-pine-900">
+            <span>Apakah pengajuan melalui Finmate pasti disetujui?</span>
+            <span class="chev text-xs text-inkMuted transition-transform">▸</span>
+          </summary>
+          <p class="text-inkMuted text-sm mt-3 leading-relaxed">
+            Tidak. Persetujuan, plafon, tenor, bunga atau margin, biaya, dan pencairan sepenuhnya mengikuti analisis serta kebijakan mitra pembiayaan.
+          </p>
+        </details>
+
+        <details class="bg-surface rounded-2xl border border-stone-200/80 px-5 py-4" open>
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-semibold text-sm sm:text-base text-pine-900">
+            <span>Apakah konsultasi awal dikenakan biaya?</span>
+            <span class="chev text-xs text-inkMuted transition-transform">▸</span>
+          </summary>
+          <p class="text-inkMuted text-sm mt-3 leading-relaxed">
+            Silakan konfirmasikan ketentuan konsultasi kepada tim Finmate. Jangan melakukan pembayaran kepada pihak yang tidak dapat diverifikasi.
+          </p>
+        </details>
+
+        <details class="bg-surface rounded-2xl border border-stone-200/80 px-5 py-4" open>
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-semibold text-sm sm:text-base text-pine-900">
+            <span>Apakah Finmate melayani seluruh Indonesia?</span>
+            <span class="chev text-xs text-inkMuted transition-transform">▸</span>
+          </summary>
+          <p class="text-inkMuted text-sm mt-3 leading-relaxed">
+            Finmate menargetkan calon nasabah dari seluruh Indonesia. Ketersediaan produk tetap bergantung pada cakupan layanan masing-masing mitra pembiayaan.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA & FOOTER -->
+  <section class="bg-pine-800 text-white py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+      <div>
+        <h2 class="font-display text-2xl font-extrabold">Siap mulai konsultasi awal?</h2>
+        <p class="text-stone-300 text-sm mt-1">Tim FINMATE siap membantu memberikan informasi awal.</p>
+      </div>
+      <a href="#simulasi" class="bg-amberWarm-500 hover:bg-amberWarm-600 text-pine-900 font-bold text-sm px-6 py-3.5 rounded-xl transition shrink-0">
+        Mulai Simulasi Awal →
+      </a>
+    </div>
+  </section>
+
+  <footer class="bg-pine-900 text-stone-400 py-12 text-xs">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-12 gap-8">
+      <div class="md:col-span-6 space-y-2">
+        <p class="font-display font-extrabold text-base text-white tracking-tight">FINMATE</p>
+        <p class="leading-relaxed max-w-md">
+          Layanan informasi & konsultasi awal pembiayaan. Keputusan akhir, suku bunga/margin, dan plafon berada pada mitra pembiayaan.
+        </p>
+      </div>
+      <div class="md:col-span-3 space-y-2">
+        <p class="font-bold text-white uppercase tracking-wider text-[11px]">Navigasi</p>
+        <ul class="space-y-1.5">
+          <li><a href="#produk" class="hover:text-white">Produk</a></li>
+          <li><a href="#simulasi" class="hover:text-white">Simulasi Awal</a></li>
+          <li><a href="#faq" class="hover:text-white">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="md:col-span-3 space-y-2">
+        <p class="font-bold text-white uppercase tracking-wider text-[11px]">Kontak</p>
+        <ul class="space-y-1.5">
+          <li>
+            <a href="https://wa.me/62895622704115" target="_blank" rel="noopener" class="hover:text-white">
+              WhatsApp: +62 895-6227-04115
+            </a>
+          </li>
+          <li><a href="#simulasi" class="hover:text-white">Form Simulasi & Konsultasi</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/62895622704115?text=Halo%20Tim%20FINMATE%2C%20saya%20ingin%20konsultasi%20awal."
+     target="_blank" rel="noopener"
+     class="fixed bottom-5 right-5 z-50 bg-sage-600 hover:bg-emerald-800 text-white font-semibold text-xs sm:text-sm px-4 py-3 rounded-full shadow-lg flex items-center gap-1.5 transition">
+    <span>WhatsApp</span>
+    <span>↗</span>
+  </a>
+
+  <script>
+    const WA_NUMBER = '62895622704115';
+    const STORAGE_KEY = 'finmate_excel_db_v4';
+    const PIN_PENGELOLA = 'finmate@2026!';
+
+    const DATA_KENDARAAN = {
+      'BPKB Motor': {
+        'Honda': ['Beat', 'Vario 125', 'Vario 150', 'Vario 160', 'PCX 160', 'ADV 160', 'Scoopy', 'Genio', 'CB150R', 'CRF150L', 'Lainnya'],
+        'Yamaha': ['NMAX', 'Aerox 155', 'Lexi', 'XMAX', 'Fazzio', 'Filano', 'Mio M3', 'FreeGo', 'Vixion', 'R15', 'Lainnya'],
+        'Suzuki': ['Address', 'Nex II', 'Satria F150', 'GSX-R150', 'Burgman Street', 'Lainnya'],
+        'Kawasaki': ['KLX 150', 'D-Tracker', 'W175', 'Ninja 250', 'Lainnya'],
+        'Vespa': ['LX 125', 'S 125', 'Sprint 150', 'Primavera 150', 'GTS 150', 'Lainnya'],
+        'Lainnya': ['Tipe Lainnya']
+      },
+      'BPKB Mobil': {
+        'Toyota': ['Avanza', 'Veloz', 'Calya', 'Innova', 'Innova Zenix', 'Fortuner', 'Rush', 'Agya', 'Yaris', 'Raize', 'Lainnya'],
+        'Daihatsu': ['Xenia', 'Sigra', 'Terios', 'Ayla', 'Rocky', 'Gran Max', 'Luxio', 'Lainnya'],
+        'Honda': ['Brio', 'Mobilio', 'BR-V', 'HR-V', 'CR-V', 'Jazz', 'City Hatchback', 'Lainnya'],
+        'Mitsubishi': ['Xpander', 'Xpander Cross', 'Pajero Sport', 'L300', 'Triton', 'Lainnya'],
+        'Suzuki': ['Ertiga', 'XL7', 'Carry Pick Up', 'Baleno', 'Ignis', 'Lainnya'],
+        'Wuling': ['Confero', 'Cortez', 'Almaz', 'Air EV', 'Binguo EV', 'Lainnya'],
+        'Hyundai': ['Creta', 'Stargazer', 'Palisade', 'Ioniq 5', 'Lainnya'],
+        'Lainnya': ['Tipe Lainnya']
+      }
+    };
+
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('mobileNav').classList.toggle('hidden');
+    });
+
+    function formatRp(n) {
+      const num = Math.round(Number(n) || 0);
+      return 'Rp ' + num.toLocaleString('id-ID');
+    }
+
+    function setSimulasiJaminan(jenis) {
+      const el = document.getElementById('sJenis');
+      if (el) {
+        el.value = jenis;
+        handleJenisChange();
+      }
+    }
+
+    const sJenis = document.getElementById('sJenis');
+    const sMerk = document.getElementById('sMerk');
+    const sType = document.getElementById('sType');
+    const sDana = document.getElementById('sDana');
+    const sTenor = document.getElementById('sTenor');
+    const sWaktu = document.getElementById('sWaktu');
+    const blokKendaraan = document.getElementById('blokKendaraan');
+
+    function populateMerkOptions(jenis) {
+      const mapMerk = DATA_KENDARAAN[jenis];
+      if (!mapMerk) {
+        sMerk.innerHTML = '<option value="">Pilih jenis jaminan dulu</option>';
+        sType.innerHTML = '<option value="">Pilih merk kendaraan dulu</option>';
+        return;
+      }
+      const merks = Object.keys(mapMerk);
+      sMerk.innerHTML = '<option value="">Pilih merk kendaraan</option>' +
+        merks.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join('');
+      sType.innerHTML = '<option value="">Pilih merk kendaraan dulu</option>';
+    }
+
+    function populateTypeOptions(jenis, merk) {
+      const listType = DATA_KENDARAAN[jenis]?.[merk];
+      if (!listType) {
+        sType.innerHTML = '<option value="">Pilih merk kendaraan dulu</option>';
+        return;
+      }
+      sType.innerHTML = '<option value="">Pilih type kendaraan</option>' +
+        listType.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+    }
+
+    function handleJenisChange() {
+      const jenis = sJenis.value;
+      if (jenis === 'BPKB Motor' || jenis === 'BPKB Mobil') {
+        blokKendaraan.classList.remove('hidden');
+        sMerk.disabled = false;
+        sType.disabled = false;
+        sMerk.required = true;
+        sType.required = true;
+        populateMerkOptions(jenis);
+      } else if (jenis === 'Sertifikat Rumah') {
+        blokKendaraan.classList.add('hidden');
+        sMerk.disabled = true;
+        sType.disabled = true;
+        sMerk.required = false;
+        sType.required = false;
+        sMerk.value = '';
+        sType.value = '';
+      } else {
+        blokKendaraan.classList.remove('hidden');
+        sMerk.disabled = false;
+        sType.disabled = false;
+        sMerk.required = false;
+        sType.required = false;
+        populateMerkOptions('');
+      }
+      updateSimulasi();
+    }
+
+    function updateSimulasi() {
+      document.getElementById('sDanaDisplay').textContent = formatRp(sDana.value);
+      document.getElementById('sTenorBadge').textContent = 'Tenor: ' + sTenor.value;
+
+      const jenis = sJenis.value;
+      const merk = sMerk.value;
+      const type = sType.value;
+      const waktu = sWaktu.value.trim();
+      const cekEl = document.getElementById('sCekUnit');
+
+      if (!jenis) {
+        cekEl.className = 'text-xs text-inkMuted pt-1';
+        cekEl.textContent = 'Pilih jenis jaminan, merk, dan type unit untuk ringkasan awal.';
+        return;
+      }
+
+      if (jenis === 'Sertifikat Rumah') {
+        cekEl.className = 'text-xs font-semibold text-sage-600 pt-1';
+        cekEl.textContent = `✓ Jaminan Sertifikat Rumah siap dikonsultasikan${waktu ? ' (' + waktu + ')' : ''}.`;
+        return;
+      }
+
+      if (merk && type) {
+        cekEl.className = 'text-xs font-semibold text-sage-600 pt-1';
+        cekEl.textContent = `✓ ${jenis} — ${merk} ${type}${waktu ? ' • Jadwal: ' + waktu : ''}.`;
+      } else if (merk) {
+        cekEl.className = 'text-xs text-inkMuted pt-1';
+        cekEl.textContent = `Merk ${merk} dipilih. Silakan pilih type kendaraan.`;
+      } else {
+        cekEl.className = 'text-xs text-inkMuted pt-1';
+        cekEl.textContent = `Pilih merk ${jenis === 'BPKB Motor' ? 'motor' : 'mobil'} untuk menampilkan daftar type.`;
+      }
+    }
+
+    sJenis.addEventListener('change', handleJenisChange);
+    sMerk.addEventListener('change', () => {
+      populateTypeOptions(sJenis.value, sMerk.value);
+      updateSimulasi();
+    });
+    [sType, sDana, sTenor, sWaktu].forEach(el => {
+      el.addEventListener('input', updateSimulasi);
+      el.addEventListener('change', updateSimulasi);
+    });
+
+    // ==========================
+    // MODAL PIN KUSTOM
+    // ==========================
+    function bukaModalPin() {
+      const modal = document.getElementById('modalPin');
+      const input = document.getElementById('inputPinPengelola');
+      document.getElementById('pesanErrorPin').classList.add('hidden');
+      input.type = 'password';
+      input.value = '';
+      document.getElementById('labelLihatPin').textContent = 'Lihat';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 60);
+    }
+
+    function tutupModalPin() {
+      const modal = document.getElementById('modalPin');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleLihatPin() {
+      const input = document.getElementById('inputPinPengelola');
+      const label = document.getElementById('labelLihatPin');
+      if (input.type === 'password') {
+        input.type = 'text';
+        label.textContent = 'Sembunyi';
+      } else {
+        input.type = 'password';
+        label.textContent = 'Lihat';
+      }
+    }
+
+    document.getElementById('formPin').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = document.getElementById('inputPinPengelola').value;
+      if (val === PIN_PENGELOLA) {
+        tutupModalPin();
+        const panel = document.getElementById('panel-pengelola');
+        panel.classList.remove('hidden');
+        renderTabel();
+        panel.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        document.getElementById('pesanErrorPin').classList.remove('hidden');
+        document.getElementById('inputPinPengelola').select();
+      }
+    });
+
+    document.getElementById('modalPin').addEventListener('click', (e) => {
+      if (e.target.id === 'modalPin') tutupModalPin();
+    });
+
+    function kunciPanelPengelola() {
+      document.getElementById('panel-pengelola').classList.add('hidden');
+    }
+
+    // ==========================
+    // DATABASE & EXCEL MULTI-SHEET
+    // ==========================
+    function ambilDatabase() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function simpanDatabase(rows) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
+      renderTabel();
+    }
+
+    function tambahRecord(item) {
+      const rows = ambilDatabase();
+      rows.unshift({
+        id: Date.now() + Math.random(),
+        tanggal: new Date().toLocaleDateString('id-ID'),
+        ...item
+      });
+      simpanDatabase(rows);
+    }
+
+    function hapusRecord(id) {
+      const rows = ambilDatabase().filter(r => String(r.id) !== String(id));
+      simpanDatabase(rows);
+    }
+
+    function resetDatabase() {
+      if (confirm('Hapus semua data rekap di perangkat ini?')) {
+        simpanDatabase([]);
+      }
+    }
+
+    function tambahBarisManual() {
+      const nama = prompt('Nama calon nasabah:');
+      if (!nama) return;
+      const wa = prompt('Nomor WhatsApp:', '08');
+      const kota = prompt('Kota / Kabupaten:', 'Bogor');
+      const produk = prompt('Jenis Jaminan:', 'BPKB Motor');
+      const merk = prompt('Merk Kendaraan (isi - jika bukan kendaraan):', 'Yamaha');
+      const type = prompt('Type Kendaraan (isi - jika bukan kendaraan):', 'NMAX');
+      const danaStr = prompt('Estimasi dana (angka saja):', '20000000');
+      const tenor = prompt('Tenor:', '24 bulan');
+      const waktu = prompt('Waktu dihubungi (Pagi / Siang / Sore / Flexible):', 'Siang');
+
+      tambahRecord({
+        nama: nama.trim(),
+        wa: (wa || '-').trim(),
+        kota: (kota || '-').trim(),
+        produk: (produk || '-').trim(),
+        merk: (merk || '-').trim(),
+        type: (type || '-').trim(),
+        dana: parseInt((danaStr || '0').replace(/\D/g, ''), 10) || 0,
+        tenor: (tenor || '-').trim(),
+        waktu: (waktu || '-').trim()
+      });
+    }
+
+    function getFilteredRows() {
+      const rows = ambilDatabase();
+      const q = (document.getElementById('filterTabel')?.value || '').trim().toLowerCase();
+      if (!q) return rows;
+      return rows.filter(r =>
+        [r.nama, r.wa, r.kota, r.produk, r.merk, r.type, r.tenor, r.waktu]
+          .some(v => String(v || '').toLowerCase().includes(q))
+      );
+    }
+
+    function renderTabel() {
+      const allRows = ambilDatabase();
+      const rows = getFilteredRows();
+      const tbody = document.getElementById('bodyDatabase');
+      document.getElementById('statTotal').textContent = allRows.length;
+      const totalDana = allRows.reduce((acc, r) => acc + (Number(r.dana) || 0), 0);
+      document.getElementById('statDana').textContent = formatRp(totalDana);
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="12" class="py-8 px-4 text-center text-inkMuted">
+              ${allRows.length === 0 ? 'Belum ada data tersimpan di perangkat ini.' : 'Tidak ada data yang cocok dengan pencarian.'}
+            </td>
+          </tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map((r, idx) => `
+        <tr class="hover:bg-canvas/80 transition">
+          <td class="py-3 px-4 font-medium">${idx + 1}</td>
+          <td class="py-3 px-4 whitespace-nowrap text-inkMuted">${escapeHtml(r.tanggal)}</td>
+          <td class="py-3 px-4 font-semibold text-pine-900">${escapeHtml(r.nama)}</td>
+          <td class="py-3 px-4 whitespace-nowrap">${escapeHtml(r.wa)}</td>
+          <td class="py-3 px-4 whitespace-nowrap">${escapeHtml(r.kota)}</td>
+          <td class="py-3 px-4 whitespace-nowrap">${escapeHtml(r.produk)}</td>
+          <td class="py-3 px-4 whitespace-nowrap">${escapeHtml(r.merk || '-')}</td>
+          <td class="py-3 px-4 whitespace-nowrap">${escapeHtml(r.type || '-')}</td>
+          <td class="py-3 px-4 whitespace-nowrap font-semibold">${formatRp(r.dana)}</td>
+          <td class="py-3 px-4 whitespace-nowrap">${escapeHtml(r.tenor || '-')}</td>
+          <td class="py-3 px-4 whitespace-nowrap">${escapeHtml(r.waktu || '-')}</td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="hapusRecord('${r.id}')" class="text-xs text-rose-600 hover:underline font-medium">
+              Hapus
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeXml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    function exportKeExcelCanggih() {
+      const rows = getFilteredRows();
+      if (rows.length === 0) {
+        alert('Tidak ada data untuk di-export ke Excel.');
+        return;
+      }
+
+      const dataStartRow = 5;
+      const dataEndRow = dataStartRow + rows.length - 1;
+
+      const dataRowsXml = rows.map((r, i) => {
+        const zebra = i % 2 === 1 ? ' ss:StyleID="Zebra"' : '';
+        const danaVal = Number(r.dana) || 0;
+        return `
+          <Row${zebra}>
+            <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">${i + 1}</Data></Cell>
+            <Cell ss:StyleID="CenterCell"><Data ss:Type="String">${escapeXml(r.tanggal)}</Data></Cell>
+            <Cell ss:StyleID="BoldText"><Data ss:Type="String">${escapeXml(r.nama)}</Data></Cell>
+            <Cell ss:StyleID="TextCell"><Data ss:Type="String">${escapeXml(r.wa)}</Data></Cell>
+            <Cell ss:StyleID="TextCell"><Data ss:Type="String">${escapeXml(r.kota)}</Data></Cell>
+            <Cell ss:StyleID="TextCell"><Data ss:Type="String">${escapeXml(r.produk)}</Data></Cell>
+            <Cell ss:StyleID="TextCell"><Data ss:Type="String">${escapeXml(r.merk || '-')}</Data></Cell>
+            <Cell ss:StyleID="TextCell"><Data ss:Type="String">${escapeXml(r.type || '-')}</Data></Cell>
+            <Cell ss:StyleID="CurrencyRp"><Data ss:Type="Number">${danaVal}</Data></Cell>
+            <Cell ss:StyleID="CenterCell"><Data ss:Type="String">${escapeXml(r.tenor || '-')}</Data></Cell>
+            <Cell ss:StyleID="TextCell"><Data ss:Type="String">${escapeXml(r.waktu || '-')}</Data></Cell>
+          </Row>`;
+      }).join('');
+
+      const kategoriList = ['BPKB Motor', 'BPKB Mobil', 'Sertifikat Rumah'];
+      const extraKategori = [...new Set(rows.map(r => r.produk).filter(p => p && !kategoriList.includes(p)))];
+      const semuaKategori = [...kategoriList, ...extraKategori];
+
+      const ringkasanRowsXml = semuaKategori.map(kat => {
+        const cocok = rows.filter(r => r.produk === kat);
+        const jumlah = cocok.length;
+        const sumNominal = cocok.reduce((acc, x) => acc + (Number(x.dana) || 0), 0);
+        return `
+          <Row>
+            <Cell ss:StyleID="TextCell"><Data ss:Type="String">${escapeXml(kat)}</Data></Cell>
+            <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">${jumlah}</Data></Cell>
+            <Cell ss:StyleID="CurrencyRp"><Data ss:Type="Number">${sumNominal}</Data></Cell>
+          </Row>`;
+      }).join('');
+
+      const workbookXml = `<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+  xmlns:o="urn:schemas-microsoft-com:office:office"
+  xmlns:x="urn:schemas-microsoft-com:office:excel"
+  xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+  <Styles>
+    <Style ss:ID="Default" ss:Name="Normal">
+      <Font ss:FontName="Calibri" ss:Size="11" ss:Color="#1C242B"/>
+    </Style>
+    <Style ss:ID="Title">
+      <Font ss:FontName="Calibri" ss:Size="15" ss:Bold="1" ss:Color="#0F2A2E"/>
+    </Style>
+    <Style ss:ID="Subtitle">
+      <Font ss:FontName="Calibri" ss:Size="10" ss:Italic="1" ss:Color="#5C6770"/>
+    </Style>
+    <Style ss:ID="Header">
+      <Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#FFFFFF"/>
+      <Interior ss:Color="#0F2A2E" ss:Pattern="Solid"/>
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#D99B26"/>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#0F2A2E"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1F4E56"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1F4E56"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="TextCell">
+      <Alignment ss:Vertical="Center"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="BoldText">
+      <Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#0F2A2E"/>
+      <Alignment ss:Vertical="Center"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="CenterCell">
+      <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="CurrencyRp">
+      <NumberFormat ss:Format="&quot;Rp&quot; #,##0"/>
+      <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+        <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+        <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="Zebra">
+      <Interior ss:Color="#FAF8F5" ss:Pattern="Solid"/>
+    </Style>
+    <Style ss:ID="TotalLabel">
+      <Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#0F2A2E"/>
+      <Interior ss:Color="#FDF6E7" ss:Pattern="Solid"/>
+      <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+      <Borders>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#0F2A2E"/>
+        <Border ss:Position="Bottom" ss:LineStyle="Double" ss:Weight="2" ss:Color="#0F2A2E"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="TotalCurrency">
+      <Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#0F2A2E"/>
+      <Interior ss:Color="#FDF6E7" ss:Pattern="Solid"/>
+      <NumberFormat ss:Format="&quot;Rp&quot; #,##0"/>
+      <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+      <Borders>
+        <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="2" ss:Color="#0F2A2E"/>
+        <Border ss:Position="Bottom" ss:LineStyle="Double" ss:Weight="2" ss:Color="#0F2A2E"/>
+      </Borders>
+    </Style>
+  </Styles>
+
+  <Worksheet ss:Name="Rekap Data">
+    <Table>
+      <Column ss:Width="45"/>
+      <Column ss:Width="95"/>
+      <Column ss:Width="170"/>
+      <Column ss:Width="135"/>
+      <Column ss:Width="140"/>
+      <Column ss:Width="150"/>
+      <Column ss:Width="130"/>
+      <Column ss:Width="140"/>
+      <Column ss:Width="145"/>
+      <Column ss:Width="95"/>
+      <Column ss:Width="165"/>
+      <Row ss:Height="24">
+        <Cell ss:StyleID="Title"><Data ss:Type="String">FINMATE — REKAP DATA SIMULASI &amp; KONSULTASI</Data></Cell>
+      </Row>
+      <Row ss:Height="18">
+        <Cell ss:StyleID="Subtitle"><Data ss:Type="String">Diekspor pada: ${escapeXml(new Date().toLocaleString('id-ID'))} | Total Baris: ${rows.length}</Data></Cell>
+      </Row>
+      <Row ss:Height="10"/>
+      <Row ss:Height="24">
+        <Cell ss:StyleID="Header"><Data ss:Type="String">No</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Tanggal</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Nama Lengkap</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Nomor WhatsApp</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Kota / Kabupaten</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Jenis Jaminan</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Merk Kendaraan</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Type Kendaraan</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Estimasi Dana</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Tenor</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Waktu Dihubungi</Data></Cell>
+      </Row>
+      ${dataRowsXml}
+      <Row ss:Height="22">
+        <Cell ss:MergeAcross="7" ss:StyleID="TotalLabel"><Data ss:Type="String">TOTAL ESTIMASI DANA</Data></Cell>
+        <Cell ss:StyleID="TotalCurrency" ss:Formula="=SUM(I${dataStartRow}:I${dataEndRow})"><Data ss:Type="Number">0</Data></Cell>
+        <Cell ss:MergeAcross="1" ss:StyleID="TotalLabel"><Data ss:Type="String">${rows.length} Entri</Data></Cell>
+      </Row>
+    </Table>
+  </Worksheet>
+
+  <Worksheet ss:Name="Ringkasan Statistik">
+    <Table>
+      <Column ss:Width="180"/>
+      <Column ss:Width="110"/>
+      <Column ss:Width="160"/>
+      <Row ss:Height="24">
+        <Cell ss:StyleID="Title"><Data ss:Type="String">RINGKASAN PER JENIS JAMINAN</Data></Cell>
+      </Row>
+      <Row ss:Height="10"/>
+      <Row ss:Height="24">
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Jenis Jaminan</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Jumlah Data</Data></Cell>
+        <Cell ss:StyleID="Header"><Data ss:Type="String">Total Estimasi Dana</Data></Cell>
+      </Row>
+      ${ringkasanRowsXml}
+      <Row ss:Height="22">
+        <Cell ss:StyleID="TotalLabel"><Data ss:Type="String">TOTAL</Data></Cell>
+        <Cell ss:StyleID="CenterCell"><Data ss:Type="Number">${rows.length}</Data></Cell>
+        <Cell ss:StyleID="TotalCurrency"><Data ss:Type="Number">${rows.reduce((a, b) => a + (Number(b.dana) || 0), 0)}</Data></Cell>
+      </Row>
+    </Table>
+  </Worksheet>
+</Workbook>`;
+
+      const blob = new Blob([workbookXml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const tglFile = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `FINMATE-Laporan-${tglFile}.xls`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('simForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const formEl = e.target;
+      const nama = document.getElementById('sNama').value.trim();
+      const wa = document.getElementById('sWa').value.trim();
+      const jenis = sJenis.value;
+      const isKendaraan = jenis === 'BPKB Motor' || jenis === 'BPKB Mobil';
+      const merk = isKendaraan ? (sMerk.value || '-') : '-';
+      const type = isKendaraan ? (sType.value || '-') : '-';
+      const kota = document.getElementById('sKota').value.trim();
+      const danaNum = Number(sDana.value) || 0;
+      const tenor = sTenor.value;
+      const waktu = sWaktu.value.trim() || '-';
+
+      tambahRecord({
+        nama,
+        wa,
+        kota,
+        produk: jenis,
+        merk,
+        type,
+        dana: danaNum,
+        tenor,
+        waktu
+      });
+
+      const pesan =
+        `Halo Tim FINMATE, saya ingin konsultasi awal:%0A%0A` +
+        `• Nama: ${encodeURIComponent(nama)}%0A` +
+        `• No. WA: ${encodeURIComponent(wa)}%0A` +
+        `• Kota/Kabupaten: ${encodeURIComponent(kota)}%0A` +
+        `• Jenis Jaminan: ${encodeURIComponent(jenis)}%0A` +
+        (isKendaraan ? `• Merk Kendaraan: ${encodeURIComponent(merk)}%0A• Type Kendaraan: ${encodeURIComponent(type)}%0A` : '') +
+        `• Estimasi Dana: ${encodeURIComponent(formatRp(danaNum))}%0A` +
+        `• Tenor: ${encodeURIComponent(tenor)}%0A` +
+        `• Waktu Dihubungi: ${encodeURIComponent(waktu)}%0A%0A` +
+        (isKendaraan ? `Saya akan melampirkan foto STNK kendaraan untuk pengecekan awal.` : `Mohon informasi proses konsultasi untuk agunan sertifikat rumah.`);
+
+      window.open(`https://wa.me/${WA_NUMBER}?text=${pesan}`, '_blank');
+
+      formEl.reset();
+      sDana.value = '';
+      handleJenisChange();
+    });
+
+    handleJenisChange();
+  </script>
+</body>
+</html>
